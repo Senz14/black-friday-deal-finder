@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday Deal Finder 2026</title>
+<meta name="description" content="Fourteen real Black Friday and Cyber Monday deals, each price-checked at its store on 28 Nov 2026, with an honest verdict on whether it is really a deal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5b301'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='bold' text-anchor='middle' font-family='sans-serif' fill='%231a1200'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">BLACK FRIDAY · 27–30 NOV 2026</p>
+    <h1>DealBeacon</h1>
+    <p class="tagline">Real Black Friday deals, checked at the store — with an honest verdict on each one.</p>
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-deals">–</span><span class="lbl">deals checked</span></div>
+      <div class="stat"><span class="num" id="stat-stores">–</span><span class="lbl">stores</span></div>
+      <div class="stat"><span class="num" id="stat-saved">–</span><span class="lbl">combined saving</span></div>
+      <div class="stat"><span class="num" id="stat-best">–</span><span class="lbl">biggest cut</span></div>
+    </div>
+    <p class="checked-line" id="checked-line"></p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Find a deal">
+    <input id="search" type="search" placeholder="Search a product, store or category…" aria-label="Search deals">
+    <div class="control-row">
+      <div class="pills" id="category-pills" role="group" aria-label="Category"></div>
+    </div>
+    <div class="control-row selects">
+      <label>Store
+        <select id="store-filter" aria-label="Filter by store"></select>
+      </label>
+      <label>Min. discount
+        <select id="min-filter" aria-label="Minimum discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="60">60% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-select" aria-label="Sort deals">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price">Lowest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-line"><span id="result-count"></span> · <span id="result-saved"></span></p>
+  </section>
+
+  <section class="legend" aria-label="How to read a verdict">
+    <span class="verdict new-low">NEW LOW</span> lowest price we have seen ·
+    <span class="verdict strong">STRONG DEAL</span> deep cut vs usual price ·
+    <span class="verdict solid">SOLID DEAL</span> a real saving ·
+    <span class="verdict modest">MODEST CUT</span> small cut — only if you need it now
+  </section>
+
+  <section id="deal-grid" class="grid" aria-live="polite"></section>
+
+  <section class="method">
+    <h2>How these deals were checked</h2>
+    <p>Every deal on this page was found and price-checked by the builder on <strong>28 Nov 2026, 08:10 WIB</strong> — either on the store’s own product page (Best Buy, Target search results) or in a deals roundup that names the store (The Shortcut’s Black Friday hub). Each card says where its price was read. “Usual price” is the store’s own regular or comparable value shown beside the sale price. Discounts are computed from those two numbers, so they always add up.</p>
+    <p>Prices move fast on Black Friday weekend and stock runs out. Always confirm the price on the store page before you buy — the link on each card goes straight to the product at its store.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealBeacon — an independent deal finder built for make.fun’s “Build the best real Black Friday deal finder” bounty. Not affiliated with Amazon, Best Buy, Target, Walmart or any brand named here.</p>
+</footer>
+
+<div id="drawer" class="drawer" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
